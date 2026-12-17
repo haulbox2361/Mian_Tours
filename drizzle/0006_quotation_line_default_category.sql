@@ -1,0 +1,1 @@
+ALTER TABLE "quotation_line_items" ALTER COLUMN "category" SET DEFAULT 'services';

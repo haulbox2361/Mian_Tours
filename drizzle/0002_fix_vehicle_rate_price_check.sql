@@ -1,0 +1,2 @@
+ALTER TABLE "vehicle_rates" DROP CONSTRAINT "vehicle_rates_price";--> statement-breakpoint
+ALTER TABLE "vehicle_rates" ADD CONSTRAINT "vehicle_rates_price" CHECK (("vehicle_rates"."pricing_model" = 'custom_quote' and "vehicle_rates"."price_minor" is null) or ("vehicle_rates"."pricing_model" <> 'custom_quote' and "vehicle_rates"."price_minor" is not null and "vehicle_rates"."price_minor" >= 0));

@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+/*
+  Mian Tours & Travels design tokens.
+  Brand colours are CSS variables so Company Settings (main / secondary colour) can override
+  --brand and --accent at runtime without touching components.
+*/
+:root {
+  /* Surfaces */
+  --background: #232a35;
+  --surface: #2a3240;
+  --surface-alt: #323b4a;      /* secondary background: light grey */
+  --surface-warm: #1f2530;     /* off-white sections */
+  --border: #3b4556;
+  --border-strong: #515d71;    /* decorative separators */
+  --control-border: #8792a5;   /* form fields and secondary buttons: 3:1 on white (WCAG 1.4.11) */
+
+  /* Text */
+  --foreground: #ffffff;       /* deep charcoal */
+  --muted: #c9ced6;            /* secondary text, AA on white */
+  --subtle: #aab1bd;           /* tertiary text / placeholders, AA on white and light grey */
+
+  /* Brand: logo gold on navy */
+  --brand: #d69b3f;
+  --brand-hover: #e5ae55;
+  --brand-soft: #3d3730;
+  --on-brand: #1f2530;
+
+  /* Secondary accent: logo silver */
+  --accent: #c3cad4;
+  --accent-soft: #353e4d;
+  --on-accent: #1f2530;
+
+  /* Status */
+  --success: #7fd6a4;   --success-soft: #1f3d31;
+  --warning: #f2c46d;   --warning-soft: #43371f;
+  --danger:  #ff9d96;   --danger-soft:  #48292b;
+  --info:    #93c2f0;   --info-soft:    #24384e;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root { color-scheme: dark; }
+/* Paper stays light. */
+@media print {
+  :root { color-scheme: light; --background:#fff; --surface:#fff; --surface-alt:#f5f5f7; --surface-warm:#fff; --border:#ddd; --foreground:#1d1d1f; --muted:#4a4e54; --subtle:#5f6368; --brand:#7a5412; }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-alt: var(--surface-alt);
+  --color-surface-warm: var(--surface-warm);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-control-border: var(--control-border);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-soft: var(--brand-soft);
+  --color-on-brand: var(--on-brand);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+
+  --font-sans: "Inter Variable", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* Shape and depth: soft corners, subtle shadows */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1.25rem;
+  --radius-xl: 1.75rem;
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.04), 0 1px 1px rgb(0 0 0 / 0.03);
+  --shadow-md: 0 4px 16px rgb(0 0 0 / 0.06), 0 1px 3px rgb(0 0 0 / 0.04);
+  --shadow-lg: 0 18px 48px rgb(0 0 0 / 0.10), 0 4px 12px rgb(0 0 0 / 0.05);
+
+  /* Typography scale (size / line-height / tracking) */
+  --text-display: clamp(2.5rem, 6vw + 0.5rem, 4.5rem);
+  --text-display--line-height: 1.05;
+  --text-display--letter-spacing: -0.03em;
+  --text-h1: clamp(2rem, 3.5vw + 0.5rem, 3rem);
+  --text-h1--line-height: 1.1;
+  --text-h1--letter-spacing: -0.025em;
+  --text-h2: clamp(1.625rem, 2vw + 0.75rem, 2.25rem);
+  --text-h2--line-height: 1.15;
+  --text-h2--letter-spacing: -0.02em;
+  --text-h3: 1.375rem;
+  --text-h3--line-height: 1.25;
+  --text-h3--letter-spacing: -0.012em;
+  --text-lead: 1.1875rem;
+  --text-lead--line-height: 1.55;
+}
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  font-feature-settings: "cv11", "ss01";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+::selection { background: var(--brand-soft); color: var(--brand); }
+
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

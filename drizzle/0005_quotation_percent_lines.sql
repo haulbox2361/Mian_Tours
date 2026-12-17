@@ -1,0 +1,3 @@
+ALTER TABLE "quotation_line_items" ADD COLUMN "percent_bp" integer;--> statement-breakpoint
+ALTER TABLE "quotation_line_items" ADD CONSTRAINT "qli_category" CHECK ("quotation_line_items"."category" in ('accommodation','transport','meals','services','fee','discount','tax'));--> statement-breakpoint
+ALTER TABLE "quotation_line_items" ADD CONSTRAINT "qli_percent" CHECK ("quotation_line_items"."percent_bp" is null or ("quotation_line_items"."percent_bp" between 1 and 10000 and "quotation_line_items"."category" in ('fee','discount','tax')));

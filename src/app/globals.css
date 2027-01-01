@@ -7,40 +7,40 @@
 */
 :root {
   /* Surfaces */
-  --background: #232a35;
-  --surface: #2a3240;
-  --surface-alt: #323b4a;      /* secondary background: light grey */
-  --surface-warm: #1f2530;     /* off-white sections */
-  --border: #3b4556;
-  --border-strong: #515d71;    /* decorative separators */
-  --control-border: #8792a5;   /* form fields and secondary buttons: 3:1 on white (WCAG 1.4.11) */
+  --background: #ffffff;
+  --surface: #ffffff;
+  --surface-alt: #f1f5f4;      /* secondary background: light grey */
+  --surface-warm: #f7f9f8;     /* off-white sections */
+  --border: #e1e7e5;
+  --border-strong: #c5cfcc;    /* decorative separators */
+  --control-border: #7b8884;   /* form fields and secondary buttons: 3:1 on white (WCAG 1.4.11) */
 
   /* Text */
-  --foreground: #ffffff;       /* deep charcoal */
-  --muted: #c9ced6;            /* secondary text, AA on white */
-  --subtle: #aab1bd;           /* tertiary text / placeholders, AA on white and light grey */
+  --foreground: #14201c;       /* deep charcoal */
+  --muted: #45534e;            /* secondary text, AA on white */
+  --subtle: #5b6964;           /* tertiary text / placeholders, AA on white and light grey */
 
   /* Brand: logo gold on navy */
-  --brand: #d69b3f;
-  --brand-hover: #e5ae55;
-  --brand-soft: #3d3730;
-  --on-brand: #1f2530;
+  --brand: #0f6b4f;
+  --brand-hover: #0b543e;
+  --brand-soft: #e3f2ec;
+  --on-brand: #ffffff;
 
   /* Secondary accent: logo silver */
-  --accent: #c3cad4;
-  --accent-soft: #353e4d;
-  --on-accent: #1f2530;
+  --accent: #1f5f99;
+  --accent-soft: #e6f0f9;
+  --on-accent: #ffffff;
 
   /* Status */
-  --success: #7fd6a4;   --success-soft: #1f3d31;
-  --warning: #f2c46d;   --warning-soft: #43371f;
-  --danger:  #ff9d96;   --danger-soft:  #48292b;
-  --info:    #93c2f0;   --info-soft:    #24384e;
+  --success: #146c43;   --success-soft: #e4f4eb;
+  --warning: #85560a;   --warning-soft: #fdf1da;
+  --danger:  #b3261e;   --danger-soft:  #fdeceb;
+  --info:    #1f5f99;   --info-soft:    #e6f0f9;
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-:root { color-scheme: dark; }
+:root { color-scheme: light; }
 /* Paper stays light. */
 @media print {
   :root { color-scheme: light; --background:#fff; --surface:#fff; --surface-alt:#f5f5f7; --surface-warm:#fff; --border:#ddd; --foreground:#1d1d1f; --muted:#4a4e54; --subtle:#5f6368; --brand:#7a5412; }

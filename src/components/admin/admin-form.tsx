@@ -5,6 +5,7 @@ import { Button, Field, Input, Select, Textarea } from "@/components/ui";
 import type { FieldDef, FormValues } from "@/lib/admin-form";
 import type { ActionResult } from "@/lib/errors";
 import { useCanWrite } from "./access";
+import { PhotoUpload } from "./photo-upload";
 import { cn } from "@/lib/cn";
 
 export type FormActionResult = ActionResult<{ redirectTo?: string; message?: string } | undefined>;
@@ -117,7 +118,7 @@ export function AdminForm({ fields, initial = {}, action, submitLabel = "Save", 
               control = <Input name={f.name} type={type} inputMode={inputMode} defaultValue={asString(d)} placeholder={f.placeholder} autoComplete="off" />;
             }
           }
-          if (f.type !== "checkbox" && f.type !== "checkboxes") el = <div className={span}><Field label={f.label} hint={f.hint} error={err} required={f.required}>{control!}</Field></div>;
+          if (f.type !== "checkbox" && f.type !== "checkboxes") el = <div className={span}><Field label={f.label} hint={f.hint} error={err} required={f.required}>{control!}</Field>{canWrite && (f.name === "url" || /ImageUrl$/.test(f.name)) && <PhotoUpload field={f.name} />}</div>;
           return (
             <div key={f.name} className="contents">
               {heading && <h3 className="mt-2 border-b border-border pb-2 text-sm font-semibold uppercase tracking-wide text-muted sm:col-span-2">{heading}</h3>}

@@ -1,3 +1,4 @@
+import { shortCache } from "./_cache";
 import "server-only";
 import { and, asc, desc, eq } from "drizzle-orm";
 import { db } from "@/db/client";
@@ -7,6 +8,8 @@ import { showSampleData } from "./settings";
 export type ContentItem = { title: string; text: string };
 
 export async function getContentBlock(key: string) {
+  "use cache";
+  shortCache();
   const show = await showSampleData();
   const [row] = await db
     .select()
@@ -21,6 +24,8 @@ export async function getContentBlock(key: string) {
 }
 
 export async function listPublicFaqs(limit = 12) {
+  "use cache";
+  shortCache();
   const show = await showSampleData();
   return db
     .select()
@@ -31,6 +36,8 @@ export async function listPublicFaqs(limit = 12) {
 }
 
 export async function listPublicTestimonials(limit = 6) {
+  "use cache";
+  shortCache();
   const show = await showSampleData();
   return db
     .select()
@@ -48,6 +55,8 @@ export const LEGAL_PAGES: Record<string, string> = {
 
 /** Which legal pages actually have published content (so the footer never links to empty pages). */
 export async function listPublishedLegalPages() {
+  "use cache";
+  shortCache();
   const out: { slug: string; label: string }[] = [];
   for (const [slug, label] of Object.entries(LEGAL_PAGES)) {
     const block = await getContentBlock(slug);

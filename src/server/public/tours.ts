@@ -1,3 +1,4 @@
+import { shortCache } from "./_cache";
 import "server-only";
 import { and, asc, desc, eq, gte, inArray, isNull, lte, sql } from "drizzle-orm";
 import { db } from "@/db/client";
@@ -41,6 +42,8 @@ export type TourFilters = {
 };
 
 export async function listUpcomingTours(opts: TourFilters = {}) {
+  "use cache";
+  shortCache();
   const [show, settings, intl] = await Promise.all([showSampleData(), getSiteSettings(), showInternational()]);
   const rows = await db
     .select(tourColumns)
@@ -73,6 +76,8 @@ export async function listUpcomingTours(opts: TourFilters = {}) {
 
 /** Homepage "featured" departures: featured first, then soonest. */
 export async function listHomepageTours(limit = 3) {
+  "use cache";
+  shortCache();
   const all = await listUpcomingTours({ limit: 100 });
   const featured = all.filter((t) => t.isFeatured);
   const rest = all.filter((t) => !t.isFeatured);
@@ -81,6 +86,8 @@ export async function listHomepageTours(limit = 3) {
 
 /** Values that exist on currently listed tours, so filter menus never offer options that return nothing. */
 export async function getTourFilterOptions() {
+  "use cache";
+  shortCache();
   const [tours, { defaultCurrency }] = await Promise.all([listUpcomingTours({ limit: 500 }), getSiteSettings()]);
   const dest = new Map<string, string>(), city = new Map<string, string>(), types = new Set<string>();
   for (const t of tours) { dest.set(t.destinationSlug, t.destinationName); city.set(t.departureCityId, t.departureCity); types.add(t.tourType); }
@@ -107,6 +114,8 @@ export const tourVisible = (slug: string, show: boolean, intl: boolean) =>
   );
 
 export async function getPublicTour(slug: string) {
+  "use cache";
+  shortCache();
   const [show, settings, intl] = await Promise.all([showSampleData(), getSiteSettings(), showInternational()]);
   const [row] = await db
     .select({ ...tourColumns,

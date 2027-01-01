@@ -1,3 +1,4 @@
+import { shortCache } from "./_cache";
 import "server-only";
 import { and, asc, desc, eq, inArray, isNull, ne, sql } from "drizzle-orm";
 import { db } from "@/db/client";
@@ -15,6 +16,8 @@ export const destinationVisible = (slug: string, show: boolean, intl: boolean) =
   and(destinationAllowed(intl), eq(destinations.slug, slug), isNull(destinations.deletedAt), eq(destinations.isPublished, true), show ? undefined : eq(destinations.isSample, false));
 
 export async function listPublicDestinations(opts: { limit?: number; featuredFirst?: boolean } = {}) {
+  "use cache";
+  shortCache();
   const [show, intl] = await Promise.all([showSampleData(), showInternational()]);
   const rows = await db
     .select()
@@ -26,6 +29,8 @@ export async function listPublicDestinations(opts: { limit?: number; featuredFir
 }
 
 export async function getPublicDestination(slug: string) {
+  "use cache";
+  shortCache();
   const [show, intl] = await Promise.all([showSampleData(), showInternational()]);
   const settings = await getSiteSettings();
   const [dest] = await db

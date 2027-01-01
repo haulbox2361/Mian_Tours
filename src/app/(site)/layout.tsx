@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import { Suspense } from "react";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
@@ -14,6 +15,7 @@ async function Header() {
 }
 
 async function Footer() {
+  await connection(); // the footer shows the current year
   const [settings, legal, international] = await Promise.all([getSiteSettings(), listPublishedLegalPages(), showInternational()]);
   return <SiteFooter settings={settings} legal={legal} international={international} />;
 }

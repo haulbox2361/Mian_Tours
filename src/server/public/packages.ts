@@ -1,3 +1,4 @@
+import { shortCache } from "./_cache";
 import "server-only";
 import { and, asc, desc, eq, isNull } from "drizzle-orm";
 import { db } from "@/db/client";
@@ -6,6 +7,8 @@ import { showSampleData } from "./settings";
 import { packageAllowed, showInternational } from "./visibility";
 
 export async function listPublicPackages(opts: { limit?: number; featuredOnly?: boolean } = {}) {
+  "use cache";
+  shortCache();
   const [show, intl] = await Promise.all([showSampleData(), showInternational()]);
   const rows = await db
     .select()
@@ -26,6 +29,8 @@ export const packageVisible = (slug: string, show: boolean, intl: boolean) =>
   and(packageAllowed(intl), eq(tourPackages.slug, slug), eq(tourPackages.isPublished, true), isNull(tourPackages.deletedAt), show ? undefined : eq(tourPackages.isSample, false));
 
 export async function getPublicPackage(slug: string) {
+  "use cache";
+  shortCache();
   const [show, intl] = await Promise.all([showSampleData(), showInternational()]);
   const [pkg] = await db
     .select()
